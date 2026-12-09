@@ -90,7 +90,6 @@ export class TransfersPage implements OnInit {
   }
 
   onCompetitionChange(code: string): void {
-    this.selectedCode.set(code);
     this.syncQuery('clubs', code);
   }
 

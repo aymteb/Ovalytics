@@ -154,15 +154,11 @@ def parse_sections(html_text: str) -> list[tuple[str, list[str]]]:
 
 
 def mercato_path_suffix(today: date | None = None) -> str:
-    today = today or date.today()
-    if today.month >= 8:
-        return f"-{today.year + 1}"
-    return f"-{today.year}"
+    return ""
 
 
 def dossier_url(dossier: str, today: date | None = None) -> str:
-    suffix = mercato_path_suffix(today)
-    return f"{BASE_URL}/dossiers/{dossier}{suffix}.html"
+    return f"{BASE_URL}/dossiers/{dossier}.html"
 
 
 def scrape_club(
